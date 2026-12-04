@@ -104,16 +104,75 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  publish:
+  # Firma Authenticode de los tres .exe de Windows con el certificado de SignPath Foundation
+  # (CODE_SIGNING_POLICY.md). Corre solo cuando existe la variable SIGNPATH_ORGANIZATION_ID, es
+  # decir, después de que la Foundation apruebe el proyecto. SignPath descarga el artefacto
+  # `windows-x64` de esta ejecución, espera la aprobación manual del aprobador y devuelve los
+  # archivos firmados, que se publican en lugar de los originales.
+  sign-windows:
+    name: sign windows-x64 (SignPath)
     needs: build
+    if: vars.SIGNPATH_ORGANIZATION_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Artifact id of windows-x64
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+            --jq '.artifacts[] | select(.name == "windows-x64") | .id')"
+          test -n "$id" || { echo "artifact windows-x64 not found"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'runpost' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG || 'windows-release' }}
+          github-artifact-id: ${{ steps.artifact.outputs.id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64-signed
+          path: signed/*
+          if-no-files-found: error
+
+  publish:
+    needs: [build, sign-windows]
+    # Publica si la compilación fue bien y la firma fue bien o no aplicaba (proyecto aún sin aprobar).
+    if: always() && needs.build.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.sign-windows.result)
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: "{windows-x64,macos-arm64,linux-x64}"
           path: dist
           merge-multiple: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.sign-windows.result == 'success'
+        with:
+          name: windows-x64-signed
+          path: dist-signed
+
+      - name: Signed Windows files replace the unsigned ones
+        if: needs.sign-windows.result == 'success'
+        run: |
+          test -n "$(ls dist-signed/*.exe 2>/dev/null)" || { echo "no signed .exe files"; exit 1; }
+          rm -f dist/*.exe
+          cp -f dist-signed/*.exe dist/
+          ls -la dist
 
       - name: Checksums
         working-directory: dist

@@ -42,7 +42,7 @@ A octubre de 2026 ([detalle y fuentes](docs/COMPARISON.md); se aceptan correccio
 | Llamadas del agente en vivo y aprobación en la app | Sí | — | — | — | — |
 | Secretos en el llavero del sistema | Por variable | Clave del vault | Cifrado del sistema | Clave del vault | Clave maestra |
 | Runner por línea de comandos con JUnit | Sí | Sí (Postman CLI, Newman) | Sí (`bru`) | No | No |
-| Licencia | AGPL-3.0, gratis; licencia comercial para productos cerrados | Propietario, plan gratis | MIT, planes de pago | Apache-2.0, plan gratis | Código MIT, de pago para trabajo |
+| Licencia | AGPL-3.0, gratis para todos | Propietario, plan gratis | MIT, planes de pago | Apache-2.0, plan gratis | Código MIT, de pago para trabajo |
 | Interfaz en español | Sí | No | No | No | No |
 
 "—": no encontrado en su documentación.
@@ -65,8 +65,10 @@ Gateway (detalle en [docs/BENCH.md](docs/BENCH.md)):
 
 ## Instalar
 
-Descarga desde [Releases](https://github.com/paul0610/runpost/releases/latest). Los binarios aún no
-están firmados, así que el primer arranque pide confirmación.
+Descarga desde [Releases](https://github.com/paul0610/runpost/releases/latest). Los binarios de
+Windows se firman a través de [SignPath Foundation](https://signpath.org) (firma de código gratuita de
+SignPath.io; ver la [política de firma](CODE_SIGNING_POLICY.md)); hasta que salga la primera versión
+firmada, el primer arranque pide confirmación. Los de macOS aún no están notarizados.
 
 **Windows**: descarga `RunPost_0.2.0_x64-setup.exe` y ábrelo con doble clic. Se instala para tu
 usuario en `%LOCALAPPDATA%\RunPost` (sin permisos de administrador), con `runpost_mcp.exe`, y queda en
@@ -344,10 +346,18 @@ Tauri v2, incluido `webkit2gtk-4.1` y `libayatana-appindicator3`. GitHub Actions
 prueba en Windows, macOS y Linux. Los avisos transitivos de Linux y la auditoría aplicada están en
 [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
+## Política de firma de código
+
+Firma de código gratuita en Windows provista por [SignPath.io](https://signpath.io), certificado de
+[SignPath Foundation](https://signpath.org). Qué se firma, quién aprueba cada versión y la política de
+privacidad (RunPost no transfiere datos de nadie) están en
+[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) (en inglés, como pide SignPath).
+
 ## Licencia
 
-RunPost es software libre bajo la [GNU AGPL-3.0](LICENSE). Para integrarlo en un producto o servicio
-de código cerrado hay una licencia comercial: ver [LICENSING.md](LICENSING.md). Las versiones 0.1.0
-y 0.2.0 se publicaron con licencia MIT.
+RunPost es software libre bajo la [GNU AGPL-3.0](LICENSE), la única licencia del proyecto: gratis
+para personas y empresas; si redistribuyes o alojas una versión modificada, compartes su código con
+las mismas condiciones ([LICENSING.md](LICENSING.md)). Las versiones 0.1.0 y 0.2.0 se publicaron con
+licencia MIT.
 
 © 2026 Paul Rojas — creado por [Paul Rojas](https://github.com/paul0610).

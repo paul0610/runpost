@@ -41,7 +41,7 @@ As of October 2026 ([details and sources](docs/COMPARISON.md); corrections welco
 | Live view of the agent's calls, approvals in the app | Yes | — | — | — | — |
 | Secrets in the OS keychain | Per variable | Vault key | OS encryption | Vault key | Master key |
 | CLI runner with JUnit | Yes | Yes (Postman CLI, Newman) | Yes (`bru`) | No | No |
-| License | AGPL-3.0, free; commercial license for closed products | Proprietary, free plan | MIT, paid tiers | Apache-2.0, free plan | MIT source, paid for work |
+| License | AGPL-3.0, free for everyone | Proprietary, free plan | MIT, paid tiers | Apache-2.0, free plan | MIT source, paid for work |
 | Spanish UI | Yes | No | No | No | No |
 
 "—": not found in their documentation.
@@ -64,8 +64,10 @@ Measured with the real release binaries; the token figures use the bundled examp
 
 ## Install
 
-Download from [Releases](https://github.com/paul0610/runpost/releases/latest). The builds are not
-code-signed yet, so the first launch asks for confirmation.
+Download from [Releases](https://github.com/paul0610/runpost/releases/latest). Windows binaries are
+code-signed through [SignPath Foundation](https://signpath.org) (free code signing by SignPath.io; see
+the [code signing policy](CODE_SIGNING_POLICY.md)); until the first signed release ships, the first
+launch asks for confirmation. macOS builds are not notarized yet.
 
 **Windows**: download `RunPost_0.2.0_x64-setup.exe` and double-click it. It installs for your user
 in `%LOCALAPPDATA%\RunPost` (no admin), with `runpost_mcp.exe`, and adds RunPost to the Start menu.
@@ -152,10 +154,17 @@ Then run `target/release/runpost_app` (desktop) or `target/release/runpost_mcp s
 (the same UI at `http://127.0.0.1:7878`). Developer notes in Spanish:
 [README.es.md](README.es.md#compilar-y-desarrollar).
 
+## Code signing policy
+
+Free code signing on Windows provided by [SignPath.io](https://signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). What gets signed, who approves each release and the
+privacy policy (RunPost transfers no user data) are in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+
 ## License
 
-RunPost is free software under the [GNU AGPL-3.0](LICENSE). To build it into a closed-source product
-or service, a commercial license is available: see [LICENSING.md](LICENSING.md). Versions 0.1.0 and
-0.2.0 were released under the MIT license.
+RunPost is free software under the [GNU AGPL-3.0](LICENSE), the only license of the project: free
+for individuals and companies; if you redistribute or host a modified version, you share its source
+under the same terms ([LICENSING.md](LICENSING.md)). Versions 0.1.0 and 0.2.0 were released under
+the MIT license.
 
 © 2026 Paul Rojas — created by [Paul Rojas](https://github.com/paul0610).

@@ -513,7 +513,7 @@
   "about": {
     "tagline": "Cliente HTTP local con servidor MCP para agentes. Un binario, sin cuenta, sin telemetría.",
     "createdBy": "Creado por",
-    "license": "Licencia AGPL-3.0, código abierto. Hay licencia comercial para productos cerrados.",
+    "license": "Licencia AGPL-3.0, libre y de código abierto para todos.",
     "technical": "Datos técnicos (para depurar)",
     "mode": "Modo",
     "modeTauri": "app nativa",
