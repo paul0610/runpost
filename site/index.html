@@ -4,21 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RunPost — the HTTP client you and your AI agent share</title>
-  <meta name="description" content="RunPost: a Postman-like desktop HTTP client with a built-in MCP server for Claude Code, Codex and other AI agents. One binary, no account, no telemetry.">
+  <meta name="description" content="RunPost: a Postman-like desktop HTTP client with a built-in MCP server for Claude Code, Codex and other AI agents. One binary, no account, no telemetry. Download for Windows, macOS and Linux.">
   <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="es" href="es.html">
   <link rel="stylesheet" href="style.css">
+  <script src="download.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#download">Skip to download</a>
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><img src="assets/icon.png" width="32" height="32" alt=""><span>RunPost<span class="dot">.</span></span></a>
       <nav aria-label="Main">
-        <a href="#install">Install</a>
+        <a href="#download">Download</a>
+        <a href="#why">Why</a>
+        <a href="#compare">Compare</a>
         <a href="#agents">Agents</a>
         <a href="#mcp">MCP tools</a>
+        <a href="https://github.com/paul0610/runpost/tree/main/docs">Docs</a>
         <a href="https://github.com/paul0610/runpost">GitHub</a>
-        <a href="es.html" lang="es">Español</a>
+        <a class="lang" href="es.html" lang="es" hreflang="es">Español</a>
       </nav>
     </header>
 
@@ -28,18 +34,173 @@
         <p class="lead"><span class="claim">One binary. No account. No telemetry.</span> A Postman-like desktop app with a
           built-in MCP server: your agent runs your saved requests with compact, masked answers, and you
           watch every call live — and approve the risky ones.</p>
-        <div class="buttons">
-          <a class="button primary" href="https://github.com/paul0610/runpost/releases/latest">Download v0.2.0</a>
-          <a class="button" href="#agents">Connect your agent</a>
-          <a class="button" href="https://github.com/paul0610/runpost">Source on GitHub</a>
-        </div>
-        <div class="demo">
-          <img src="assets/runpost-demo.gif" width="960" height="600" alt="RunPost sending a saved request, switching to the dark theme and showing the Agent panel while Claude Code works, including an approval">
-        </div>
       </div>
 
-      <section aria-labelledby="why">
-        <h2 id="why">Why RunPost</h2>
+      <section id="download" class="download" aria-labelledby="download-title">
+        <h2 id="download-title" class="sr-only">Download RunPost</h2>
+
+        <div id="dl-primary" class="dl-primary" data-asset="win-setup">
+          <a class="button primary big" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_x64-setup.exe">
+            <span class="dl-label">Download for Windows</span>
+            <span class="dl-kind">Installer · 64-bit</span>
+          </a>
+          <p class="dl-meta"><code data-file>RunPost_0.2.0_x64-setup.exe</code>
+            <span class="sep">·</span> v<span data-version>0.2.0</span>
+            <span class="sep">·</span> <span data-size>11.6 MB</span></p>
+          <p id="dl-note" class="dl-note" hidden></p>
+          <p class="dl-links">
+            <a href="#platforms">Other platforms and formats</a>
+            <a data-release-notes href="https://github.com/paul0610/runpost/releases/tag/v0.2.0">Release notes</a>
+            <a href="https://github.com/paul0610/runpost/releases">All versions</a>
+            <a href="https://github.com/paul0610/runpost">Source code</a>
+          </p>
+          <p id="dl-started" class="dl-started" role="status" hidden></p>
+        </div>
+
+        <div id="platforms" class="platforms">
+          <div class="tabs" role="tablist" aria-label="Choose your system">
+            <button type="button" role="tab" id="tab-windows" data-os="windows" aria-controls="panel-windows" aria-selected="true">Windows</button>
+            <button type="button" role="tab" id="tab-macos" data-os="macos" aria-controls="panel-macos" aria-selected="false" tabindex="-1">macOS</button>
+            <button type="button" role="tab" id="tab-linux" data-os="linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Linux</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0">
+            <h3 class="panel-title">Windows</h3>
+            <p class="req">Windows 10 or 11, 64-bit (x64).</p>
+            <ul class="variants">
+              <li class="variant" data-asset="win-setup">
+                <div class="v-info">
+                  <b>Installer</b> <span class="badge">Recommended</span>
+                  <span class="v-desc">Installs for your user, no admin rights. Adds RunPost to the Start menu and brings <code>runpost_mcp</code>.</span>
+                  <span class="v-file"><code data-file>RunPost_0.2.0_x64-setup.exe</code> · <span data-size>11.6 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_x64-setup.exe">Download .exe</a>
+              </li>
+              <li class="variant" data-asset="win-portable">
+                <div class="v-info">
+                  <b>Portable</b>
+                  <span class="v-desc">A single file that runs without installing. Good for a USB stick or a locked-down PC.</span>
+                  <span class="v-file"><code data-file>RunPost_0.2.0_x64-portable.exe</code> · <span data-size>20.5 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_x64-portable.exe">Download .exe</a>
+              </li>
+              <li class="variant cli" data-asset="win-cli">
+                <div class="v-info">
+                  <b>CLI / MCP server</b>
+                  <span class="v-desc"><code>runpost_mcp</code> on its own, for CI or a machine without the desktop app.</span>
+                  <span class="v-file"><code data-file>runpost_mcp_0.2.0_windows-x64.exe</code> · <span data-size>17.9 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/runpost_mcp_0.2.0_windows-x64.exe">Download .exe</a>
+              </li>
+            </ul>
+            <p class="hint"><b>First launch:</b> if Windows SmartScreen asks for confirmation, choose <i>More info → Run anyway</i>.</p>
+            <details>
+              <summary>Install from PowerShell</summary>
+              <pre><code data-cmd>Invoke-WebRequest https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_x64-setup.exe -OutFile RunPost-setup.exe
+.\RunPost-setup.exe
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\RunPost", 'User')</code></pre>
+              <p>The last line puts <code>runpost_mcp</code> on your <code>PATH</code>, which the agent integrations need.</p>
+            </details>
+            <details>
+              <summary>Verify the file</summary>
+              <pre><code data-cmd>(Get-FileHash .\RunPost_0.2.0_x64-setup.exe -Algorithm SHA256).Hash</code></pre>
+              <p>The result must match the line for that file in <a data-dl data-asset="sums" href="https://github.com/paul0610/runpost/releases/download/v0.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a> (case does not matter).</p>
+            </details>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0">
+            <h3 class="panel-title">macOS</h3>
+            <p class="req">Apple silicon (M1 or later). Intel Macs are not supported yet.</p>
+            <ul class="variants">
+              <li class="variant" data-asset="mac-dmg">
+                <div class="v-info">
+                  <b>Disk image</b> <span class="badge">Recommended</span>
+                  <span class="v-desc">Drag RunPost to Applications. <code>runpost_mcp</code> is inside the app.</span>
+                  <span class="v-file"><code data-file>RunPost_0.2.0_aarch64.dmg</code> · <span data-size>14.1 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_aarch64.dmg">Download .dmg</a>
+              </li>
+              <li class="variant cli" data-asset="mac-cli">
+                <div class="v-info">
+                  <b>CLI / MCP server</b>
+                  <span class="v-desc"><code>runpost_mcp</code> on its own, for CI or a machine without the desktop app.</span>
+                  <span class="v-file"><code data-file>runpost_mcp_0.2.0_macos-arm64.tar.gz</code> · <span data-size>6.6 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/runpost_mcp_0.2.0_macos-arm64.tar.gz">Download .tar.gz</a>
+              </li>
+            </ul>
+            <p class="hint"><b>First launch:</b> the app is not notarized yet. If macOS says it cannot check it, open
+              <i>System Settings → Privacy &amp; Security</i> and choose <i>Open Anyway</i>, or use the last line below.</p>
+            <details>
+              <summary>Install from the terminal</summary>
+              <pre><code data-cmd>curl -LO https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_aarch64.dmg
+hdiutil attach RunPost_0.2.0_aarch64.dmg &amp;&amp; cp -R /Volumes/RunPost/RunPost.app /Applications/ &amp;&amp; hdiutil detach /Volumes/RunPost
+xattr -dr com.apple.quarantine /Applications/RunPost.app &amp;&amp; sudo ln -sf /Applications/RunPost.app/Contents/MacOS/runpost_mcp /usr/local/bin/runpost_mcp</code></pre>
+              <p>The last line lets the app open and puts <code>runpost_mcp</code> on your <code>PATH</code>.</p>
+            </details>
+            <details>
+              <summary>Verify the file</summary>
+              <pre><code data-cmd>shasum -a 256 RunPost_0.2.0_aarch64.dmg</code></pre>
+              <p>The result must match the line for that file in <a data-dl data-asset="sums" href="https://github.com/paul0610/runpost/releases/download/v0.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+            </details>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0">
+            <h3 class="panel-title">Linux</h3>
+            <p class="req">64-bit x86 (amd64). Uses the system WebKitGTK.</p>
+            <ul class="variants">
+              <li class="variant" data-asset="linux-deb">
+                <div class="v-info">
+                  <b>.deb package</b> <span class="badge">Debian, Ubuntu</span>
+                  <span class="v-desc">Install with <code>sudo apt install ./RunPost_<span data-version>0.2.0</span>_amd64.deb</code>, then run <code>runpost_app</code>.</span>
+                  <span class="v-file"><code data-file>RunPost_0.2.0_amd64.deb</code> · <span data-size>16.9 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_amd64.deb">Download .deb</a>
+              </li>
+              <li class="variant" data-asset="linux-appimage">
+                <div class="v-info">
+                  <b>AppImage</b> <span class="badge">Any distribution</span>
+                  <span class="v-desc">One file, nothing to install: make it executable (<code>chmod +x</code>) and run it.</span>
+                  <span class="v-file"><code data-file>RunPost_0.2.0_amd64.AppImage</code> · <span data-size>93.9 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_amd64.AppImage">Download .AppImage</a>
+              </li>
+              <li class="variant cli" data-asset="linux-cli">
+                <div class="v-info">
+                  <b>CLI / MCP server</b>
+                  <span class="v-desc"><code>runpost_mcp</code> on its own, for CI, servers or a machine without the desktop app.</span>
+                  <span class="v-file"><code data-file>runpost_mcp_0.2.0_linux-x64.tar.gz</code> · <span data-size>7.8 MB</span></span>
+                </div>
+                <a class="button" data-dl href="https://github.com/paul0610/runpost/releases/download/v0.2.0/runpost_mcp_0.2.0_linux-x64.tar.gz">Download .tar.gz</a>
+              </li>
+            </ul>
+            <details>
+              <summary>Install from the terminal</summary>
+              <pre><code data-cmd>curl -LO https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_amd64.deb
+sudo apt install ./RunPost_0.2.0_amd64.deb
+runpost_app</code></pre>
+            </details>
+            <details>
+              <summary>Verify the file</summary>
+              <pre><code data-cmd>curl -LO https://github.com/paul0610/runpost/releases/download/v0.2.0/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt --ignore-missing</code></pre>
+              <p>Run it in the folder where you downloaded the file; it must say <code>OK</code>.</p>
+            </details>
+          </div>
+
+          <p class="verify"><b>Checksums:</b> every file of the release is listed in
+            <a data-dl data-asset="sums" href="https://github.com/paul0610/runpost/releases/download/v0.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.
+            Compare it with the SHA-256 of what you downloaded before running it.</p>
+          <p id="dl-source" class="source" aria-live="polite">Version 0.2.0 · <a data-release-notes href="https://github.com/paul0610/runpost/releases/tag/v0.2.0">Release notes</a></p>
+        </div>
+      </section>
+
+      <div class="demo">
+        <img src="assets/runpost-demo.gif" width="960" height="600" loading="lazy" alt="RunPost sending a saved request, switching to the dark theme and showing the Agent panel while Claude Code works, including an approval">
+      </div>
+
+      <section id="why" aria-labelledby="why-title">
+        <h2 id="why-title">Why RunPost</h2>
         <div class="grid">
           <div class="card"><h3>MCP built in</h3><p>13 compact tools. The agent refers to saved requests by name instead of rewriting URLs, headers and tokens; <code>select</code>, ranges and diffs keep answers small.</p></div>
           <div class="card"><h3>Live Agent panel</h3><p>Every call of the model as a row — tool, request, status, ms, raw → sent bytes — with a token meter.</p></div>
@@ -48,24 +209,33 @@
           <div class="card"><h3>Postman habits</h3><p>Collections, environments, scripts (<code>pm.*</code>), Collection Runner, v2.1 import/export and the same shortcuts.</p></div>
           <div class="card"><h3>Local and Git-friendly</h3><p>One binary, no account, no telemetry. One plain JSON file per collection and environment.</p></div>
         </div>
+        <ul class="stats" aria-label="Measured with the release binaries">
+          <li><b>≈ 50</b><span>tokens for a typical <code>run_request</code></span></li>
+          <li><b>20.5 MB</b><span>desktop app on Windows</span></li>
+          <li><b>≈ 1.3 s</b><span>from start to a usable window</span></li>
+          <li><b>≈ 75 ms</b><span>MCP server start</span></li>
+        </ul>
+        <p class="small">Measured with the real release binaries; method and the rest of the figures in
+          <a href="https://github.com/paul0610/runpost/blob/main/docs/BENCH.md">docs/BENCH.md</a>.</p>
       </section>
 
-      <section id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install</h2>
-        <p>Builds are not code-signed yet, so the first launch asks for confirmation. Each block ends by
-          putting <code>runpost_mcp</code> (CLI and MCP server) on your <code>PATH</code>.</p>
-        <h3>Windows</h3>
-        <pre><code>Invoke-WebRequest https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_x64-setup.exe -OutFile RunPost-setup.exe
-.\RunPost-setup.exe
-[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\RunPost", 'User')</code></pre>
-        <h3>macOS (Apple silicon)</h3>
-        <pre><code>curl -LO https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_aarch64.dmg
-hdiutil attach RunPost_0.2.0_aarch64.dmg &amp;&amp; cp -R /Volumes/RunPost/RunPost.app /Applications/ &amp;&amp; hdiutil detach /Volumes/RunPost
-xattr -dr com.apple.quarantine /Applications/RunPost.app &amp;&amp; sudo ln -sf /Applications/RunPost.app/Contents/MacOS/runpost_mcp /usr/local/bin/runpost_mcp</code></pre>
-        <h3>Linux (Debian / Ubuntu; also an AppImage)</h3>
-        <pre><code>curl -LO https://github.com/paul0610/runpost/releases/download/v0.2.0/RunPost_0.2.0_amd64.deb
-sudo apt install ./RunPost_0.2.0_amd64.deb
-runpost_app</code></pre>
+      <section id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">How it compares</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>As of October 2026. Sources and details in <a href="https://github.com/paul0610/runpost/blob/main/docs/COMPARISON.md">docs/COMPARISON.md</a>; corrections welcome.</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">RunPost</th><th scope="col">Postman</th><th scope="col">Bruno</th><th scope="col">Insomnia</th><th scope="col">Yaak</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Account to save collections</th><td>No</td><td>Yes</td><td>No</td><td>Yes for projects</td><td>No</td></tr>
+              <tr><th scope="row">MCP server for agents</th><td>Built in (stdio + HTTP), no account</td><td>Separate, with account</td><td>Separate, early</td><td>No (client only)</td><td>In-app plugin</td></tr>
+              <tr><th scope="row">Agent's calls live, approvals in the app</th><td>Yes</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Secrets in the OS keychain</th><td>Per variable</td><td>Vault key</td><td>OS encryption</td><td>Vault key</td><td>Master key</td></tr>
+              <tr><th scope="row">CLI runner with JUnit</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr><th scope="row">License</th><td>AGPL-3.0, free</td><td>Proprietary</td><td>MIT, paid tiers</td><td>Apache-2.0</td><td>MIT, paid for work</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">“—”: not found in their documentation.</p>
       </section>
 
       <section id="agents" aria-labelledby="agents-title">
@@ -74,10 +244,10 @@ runpost_app</code></pre>
         <pre><code>claude plugin install runpost --marketplace paul0610/runpost</code></pre>
         <p>Or inside Claude Code: <code>/plugin marketplace add paul0610/runpost</code>, then
           <code>/plugin install runpost@runpost</code>.</p>
-        <p>The plugin brings the MCP server, the <code>api-testing</code> skill and the commands
-          <code>/runpost:run</code>, <code>/runpost:suite</code> and <code>/runpost:import</code>. With the
-          app open on the same workspace, its calls show up in the Agent panel and protected requests wait for
-          your approval.</p>
+        <p>The <a href="https://github.com/paul0610/runpost/tree/main/plugin">plugin</a> brings the MCP server, the
+          <code>api-testing</code> skill and the commands <code>/runpost:run</code>, <code>/runpost:suite</code> and
+          <code>/runpost:import</code>. With the app open on the same workspace, its calls show up in the Agent panel
+          and protected requests wait for your approval.</p>
         <p><b>Codex, Claude Desktop and others</b>: in the app, <i>Agent → Connect agent ▾</i> copies a
           ready-made config with your paths. Examples and an <code>AGENTS.md</code> for Codex are in
           <a href="https://github.com/paul0610/runpost/tree/main/docs/mcp-client-configs">docs/mcp-client-configs</a>.</p>
@@ -89,7 +259,7 @@ runpost_app</code></pre>
           app is open). Full contract: <a href="https://github.com/paul0610/runpost/blob/main/docs/MCP.md">docs/MCP.md</a>.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+            <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
             <tbody>
               <tr><td><code>ws_overview</code></td><td>Collections, environments and the active one. Call it first.</td></tr>
               <tr><td><code>list_requests</code> · <code>search</code></td><td>Find saved requests by collection, folder or text.</td></tr>
@@ -107,10 +277,18 @@ runpost_app</code></pre>
       </section>
     </main>
 
-    <footer>
-      Creado por <a href="https://github.com/paul0610">Paul Rojas</a> ·
-      <a href="https://github.com/paul0610/runpost">github.com/paul0610/runpost</a> ·
-      <a href="https://github.com/paul0610/runpost/blob/main/LICENSING.md">AGPL-3.0 license</a>
+    <footer class="site-footer">
+      <p class="credits">Created by <b>Paul Rojas</b> · paulrojas0610</p>
+      <p class="links">
+        <a href="https://github.com/paul0610">GitHub</a>
+        <a href="https://www.linkedin.com/in/paul-rojas-60bb35114/">LinkedIn</a>
+        <a href="https://github.com/paul0610/runpost">Repository</a>
+        <a href="https://github.com/paul0610/runpost/tree/main/docs">Docs</a>
+        <a href="https://github.com/paul0610/runpost/blob/main/LICENSING.md">AGPL-3.0 license</a>
+        <a href="https://github.com/paul0610/runpost/blob/main/CODE_SIGNING_POLICY.md">Code signing policy</a>
+      </p>
+      <p class="signing">Free code signing on Windows provided by <a href="https://signpath.io">SignPath.io</a>,
+        certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p>
     </footer>
   </div>
 </body>
